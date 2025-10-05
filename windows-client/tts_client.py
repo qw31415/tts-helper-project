@@ -331,7 +331,24 @@ class TTSClient(QWidget):
     def toggle_repeat_mode(self, state):
         """切换复读模式"""
         self.repeat_mode = (state == Qt.Checked)
-        self.repeat_slider.setEnabled(self.repeat_mode)
+        self.infinite_checkbox.setEnabled(self.repeat_mode)
+        self.repeat_slider.setEnabled(self.repeat_mode and not self.infinite_repeat)
+
+    def toggle_infinite_repeat(self, state):
+        """切换持续复读模式"""
+        self.infinite_repeat = (state == Qt.Checked)
+        self.repeat_slider.setEnabled(self.repeat_mode and not self.infinite_repeat)
+        if self.infinite_repeat:
+            self.repeat_label.setText("∞ 无限")
+        else:
+            self.repeat_label.setText(f"{self.max_repeats}次")
+
+    def stop_playback(self):
+        """停止播放"""
+        self.player.stop()
+        self.status_label.setText("状态: 已停止")
+        self.status_label.setStyleSheet("color: gray;")
+        self.stop_btn.setEnabled(False)
 
     def update_repeat_count(self, value):
         """更新复读次数"""
