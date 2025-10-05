@@ -1,0 +1,5 @@
+name = "tts-api-proxy"
+main = "cf-worker/index.js"
+compatibility_date = "2024-01-01"
+
+# 从根目录部署: npx wrangler deploy
