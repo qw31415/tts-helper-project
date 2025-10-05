@@ -1,4 +1,4 @@
-name = "tts-api-proxy"
+name = "tts"
 main = "cf-worker/index.js"
 compatibility_date = "2024-01-01"
 
